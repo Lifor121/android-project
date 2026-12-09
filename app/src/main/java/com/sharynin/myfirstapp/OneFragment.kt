@@ -10,10 +10,10 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
-typealias OneFragment = HomeFragment
-typealias FragmentOne = HomeFragment
+typealias HomeFragment = OneFragment
+typealias FragmentOne = OneFragment
 
-class HomeFragment : Fragment() {
+class OneFragment : Fragment() {
 
     private val myAdapter = PhonesAdapter()
 
@@ -22,7 +22,7 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val root = inflater.inflate(R.layout.fragment_home, container, false)
+        val root = inflater.inflate(R.layout.fragment_one, container, false)
 
         val etFrom = root.findViewById<EditText>(R.id.et_from)
         val etTo = root.findViewById<EditText>(R.id.et_to)

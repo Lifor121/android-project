@@ -1,19 +1,24 @@
 package com.sharynin.myfirstapp
 
-import android.content.Intent
-import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import android.content.Context
 import android.graphics.Color
+import android.os.Bundle
 import android.text.InputType
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.navigation.NavOptions
+import androidx.navigation.fragment.findNavController
 
-class RegistrationActivity : AppCompatActivity() {
+typealias RegistrationFragment = RegisterFragment
+
+class RegisterFragment : Fragment() {
+
     private lateinit var tabPhone: TextView
     private lateinit var tabEmail: TextView
     private lateinit var editTextLogin: EditText
@@ -22,46 +27,42 @@ class RegistrationActivity : AppCompatActivity() {
     private lateinit var buttonRegister: Button
 
     // Цвета вкладок
-    val colorActive = Color.parseColor("#6200EE")
-    val colorInactive = Color.parseColor("#9E9E9E")
+    private val colorActive = Color.parseColor("#6200EE")
+    private val colorInactive = Color.parseColor("#9E9E9E")
 
     // Текущий режим
-    var isEmailMode = true
+    private var isEmailMode = true
 
-    val emailRegex = Regex("""^[^\s@]+@[^\s@]+\.[^\s@]+$""")
-    val phoneRegex = Regex("""^\+[1-9]\d{7,14}$""")
+    private val emailRegex = Regex("""^[^\s@]+@[^\s@]+\.[^\s@]+$""")
+    private val phoneRegex = Regex("""^\+[1-9]\d{7,14}$""")
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_registration)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return inflater.inflate(R.layout.fragment_register, container, false)
+    }
 
-        initViews()
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        initViews(view)
         setupListeners()
         setMode(true)
     }
 
-    private fun initViews() {
-        // Связывание переменные с элементами
-        tabPhone = findViewById<TextView>(R.id.textViewTabPhone)
-        tabEmail = findViewById<TextView>(R.id.textViewTabEmail)
-        editTextLogin = findViewById<EditText>(R.id.editTextRegLogin)
-        editTextPassword = findViewById<EditText>(R.id.editTextRegPassword)
-        editTextPasswordConfirm = findViewById<EditText>(R.id.editTextRegPasswordConfirm)
-        buttonRegister = findViewById<Button>(R.id.buttonRegister)
+    private fun initViews(view: View) {
+        tabPhone = view.findViewById(R.id.textViewTabPhone)
+        tabEmail = view.findViewById(R.id.textViewTabEmail)
+        editTextLogin = view.findViewById(R.id.editTextRegLogin)
+        editTextPassword = view.findViewById(R.id.editTextRegPassword)
+        editTextPasswordConfirm = view.findViewById(R.id.editTextRegPasswordConfirm)
+        buttonRegister = view.findViewById(R.id.buttonRegister)
     }
 
     private fun setupListeners() {
-        // Переключение режима по нажатию на вкладки
         tabPhone.setOnClickListener { setMode(false) }
         tabEmail.setOnClickListener { setMode(true) }
-
-        // Проверка полей по нажатию «Зарегистрироваться»
         buttonRegister.setOnClickListener { onRegisterClicked() }
     }
 
@@ -73,13 +74,24 @@ class RegistrationActivity : AppCompatActivity() {
         val errorMessage = validateInput(login, password, passwordConfirm)
 
         if (errorMessage != null) {
-            Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), errorMessage, Toast.LENGTH_SHORT).show()
         } else {
-            AuthRepository.saveUser(this, login, password)
-            AuthRepository.setAutoLogin(this, false) // галочки на регистрации нет — автологин выключен
+            AuthRepository.saveUser(requireContext(), login, password)
+            AuthRepository.setAutoLogin(requireContext(), false)
 
-            startActivity(Intent(this, ContentActivity::class.java))
-            finish()
+            val dataPrefs = requireActivity().getSharedPreferences("data", Context.MODE_PRIVATE)
+            dataPrefs.edit()
+                .putString("type", if (isEmailMode) "email" else "phone")
+                .putString("login", login)
+                .putString("password", password)
+                .putBoolean("autoLogin", false)
+                .apply()
+
+            val navOptions = NavOptions.Builder()
+                .setPopUpTo(R.id.registerFragment, true)
+                .build()
+
+            findNavController().navigate(R.id.oneFragment, null, navOptions)
         }
     }
 
@@ -102,7 +114,6 @@ class RegistrationActivity : AppCompatActivity() {
     }
 
     private fun setMode(emailMode: Boolean) {
-        // Перерисовываем вкладки и поле ввода под режим
         if (isEmailMode != emailMode) {
             isEmailMode = emailMode
             editTextLogin.setText("")

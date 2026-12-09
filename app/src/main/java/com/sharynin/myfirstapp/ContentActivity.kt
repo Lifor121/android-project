@@ -1,6 +1,7 @@
 package com.sharynin.myfirstapp
 
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -29,15 +30,21 @@ class ContentActivity : AppCompatActivity() {
     }
 
     private fun setupNavigation() {
-        // Достаём контейнер из разметки
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
-
-        // Достаём контроллер
         val navController = navHostFragment.navController
-
-        // Привязываем нижнее меню к контроллеру
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
         bottomNav.setupWithNavController(navController)
+
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            when (destination.id) {
+                R.id.splashFragment, R.id.loginFragment, R.id.registerFragment -> {
+                    bottomNav.visibility = View.GONE
+                }
+                else -> {
+                    bottomNav.visibility = View.VISIBLE
+                }
+            }
+        }
     }
 }
