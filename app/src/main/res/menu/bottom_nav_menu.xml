@@ -3,10 +3,10 @@
     <item
         android:id="@+id/oneFragment"
         android:icon="@drawable/menu_svgrepo_com"
-        android:title="Главная" />
+        android:title="@string/nav_movies" />
 
     <item
         android:id="@+id/twoFragment"
         android:icon="@drawable/profile_1341_svgrepo_com"
-        android:title="Профиль" />
+        android:title="@string/nav_profile" />
 </menu>

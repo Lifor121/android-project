@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "676822853110",
+    "project_id": "cineshelf-a25f2",
+    "storage_bucket": "cineshelf-a25f2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:676822853110:android:982ea7b350b5dd0085d3d7",
+        "android_client_info": {
+          "package_name": "com.sharynin.myfirstapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEC-uQCfFPVlYiESUpyivfqgnz-ulTiFk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

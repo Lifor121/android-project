@@ -1,9 +1,77 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.MyFirstApp" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/kp_primary</item>
+        <item name="colorOnPrimary">@color/kp_on_primary</item>
+        <item name="colorPrimaryContainer">@color/kp_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/kp_on_primary_container</item>
+        <item name="colorSecondary">@color/kp_primary</item>
+        <item name="colorSurface">@color/kp_surface</item>
+        <item name="colorSurfaceVariant">@color/kp_surface_variant</item>
+        <item name="colorOutline">@color/kp_outline</item>
+        <item name="colorError">@color/kp_error</item>
+        <item name="android:windowBackground">@color/kp_background</item>
+        <item name="android:statusBarColor">@color/kp_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/kp_nav_bg</item>
+        <item name="android:textColorPrimary">@color/kp_text_primary</item>
+        <item name="android:textColorSecondary">@color/kp_text_secondary</item>
     </style>
 
     <style name="Theme.MyFirstApp" parent="Base.Theme.MyFirstApp" />
+
+    <!-- Typography -->
+    <style name="KpTitle">
+        <item name="android:textColor">@color/kp_text_primary</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="KpSubtitle">
+        <item name="android:textColor">@color/kp_text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Material 3 Borderless Filled TextInputLayout -->
+    <style name="KpTextInputLayout" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="boxBackgroundColor">@color/kp_surface_variant</item>
+        <item name="hintTextColor">@color/kp_primary</item>
+    </style>
+
+    <!-- Material 3 Buttons (no borders) -->
+    <style name="KpPrimaryButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">50dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="backgroundTint">@color/kp_primary</item>
+        <item name="android:textColor">@color/kp_on_primary</item>
+    </style>
+
+    <style name="KpLogoutButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="backgroundTint">@color/kp_error_container</item>
+        <item name="android:textColor">@color/kp_error</item>
+    </style>
+
+    <!-- Material 3 Borderless Filled Card -->
+    <style name="KpCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/kp_surface</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <!-- Bottom Navigation Active Indicator -->
+    <style name="KpBottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/kp_primary_container</item>
+    </style>
 </resources>

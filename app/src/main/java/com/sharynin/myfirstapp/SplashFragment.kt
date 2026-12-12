@@ -1,13 +1,13 @@
 package com.sharynin.myfirstapp
 
-import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavOptions
-import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.fragment.findNavController
+import com.google.firebase.auth.FirebaseAuth
 
 class SplashFragment : Fragment() {
 
@@ -15,30 +15,43 @@ class SplashFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        val root = inflater.inflate(R.layout.fragment_splash, container, false)
-        val navController = NavHostFragment.findNavController(this)
-        val sharedPreferences = requireActivity().getSharedPreferences("data", Context.MODE_PRIVATE)
+    ): View {
+        return inflater.inflate(R.layout.fragment_splash, container, false)
+    }
 
-        val isRegistered = (sharedPreferences.getString("type", "null") != "null") ||
-                AuthRepository.isUserRegistered(requireContext())
-        val isAutoLogin = sharedPreferences.getBoolean("autoLogin", false) ||
-                AuthRepository.isAutoLoginEnabled(requireContext())
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val context = requireContext()
+        AuthRepository.clearLegacyCredentials(context)
+
+        val auth = FirebaseAuth.getInstance()
+        val currentUser = auth.currentUser
+        val isRegistered = AuthRepository.isUserRegistered(context)
+        val isAutoLogin = AuthRepository.isAutoLoginEnabled(context)
 
         val navOptions = NavOptions.Builder()
             .setPopUpTo(R.id.splashFragment, true)
             .build()
 
-        if (isRegistered) {
-            if (isAutoLogin) {
+        val navController = findNavController()
+
+        when {
+            isAutoLogin && currentUser != null -> {
+                AuthRepository.setAuthorized(context, true)
                 navController.navigate(R.id.oneFragment, null, navOptions)
-            } else {
+            }
+            isRegistered -> {
+                auth.signOut()
+                AuthRepository.setAuthorized(context, false)
                 navController.navigate(R.id.loginFragment, null, navOptions)
             }
-        } else {
-            navController.navigate(R.id.registerFragment, null, navOptions)
+            else -> {
+                if (currentUser != null) {
+                    auth.signOut()
+                }
+                navController.navigate(R.id.registerFragment, null, navOptions)
+            }
         }
-
-        return root
     }
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 Dark Palette (Кинопоиск2) -->
+    <color name="kp_primary">#FFFF8533</color>
+    <color name="kp_on_primary">#FF2B1100</color>
+    <color name="kp_primary_container">#FF4A250B</color>
+    <color name="kp_on_primary_container">#FFFFDCC2</color>
+
+    <color name="kp_background">#FF121214</color>
+    <color name="kp_surface">#FF1E1E22</color>
+    <color name="kp_surface_variant">#FF2A2A30</color>
+    <color name="kp_outline">#FF3A3A42</color>
+
+    <color name="kp_text_primary">#FFF2F0F4</color>
+    <color name="kp_text_secondary">#FFA8A4AE</color>
+
+    <color name="kp_error">#FFFF8A80</color>
+    <color name="kp_error_container">#FF3E1C1E</color>
+
+    <color name="kp_nav_bg">#FF18181C</color>
+    <color name="kp_nav_inactive">#FF8E8A94</color>
+</resources>

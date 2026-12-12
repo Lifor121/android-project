@@ -1,7 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+
+    <!-- Material 3 Palette (Кинопоиск2) -->
+    <color name="kp_primary">#FFF56A00</color>
+    <color name="kp_on_primary">#FFFFFFFF</color>
+    <color name="kp_primary_container">#FFFFE4CC</color>
+    <color name="kp_on_primary_container">#FF3A1600</color>
+
+    <color name="kp_background">#FFF6F5F3</color>
+    <color name="kp_surface">#FFFFFFFF</color>
+    <color name="kp_surface_variant">#FFEEECE8</color>
+    <color name="kp_outline">#FFD8D4CD</color>
+
+    <color name="kp_text_primary">#FF1D1B20</color>
+    <color name="kp_text_secondary">#FF625D68</color>
+
+    <!-- Rating badges (как на Кинопоиске) -->
+    <color name="kp_rating_high">#FF2E9E46</color>
+    <color name="kp_rating_mid">#FF777777</color>
+    <color name="kp_rating_low">#FFD32F2F</color>
+
+    <!-- Danger / Logout -->
+    <color name="kp_error">#FFC62828</color>
+    <color name="kp_error_container">#FFFDECEA</color>
+
+    <!-- Bottom Navigation -->
+    <color name="kp_nav_bg">#FFFFFFFF</color>
+    <color name="kp_nav_inactive">#FF7A757F</color>
 </resources>

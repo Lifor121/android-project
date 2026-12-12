@@ -1,6 +1,5 @@
 package com.sharynin.myfirstapp
 
-import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,10 +7,12 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
+import com.google.firebase.auth.FirebaseAuth
 
 class LoginFragment : Fragment() {
 
@@ -19,12 +20,13 @@ class LoginFragment : Fragment() {
     private lateinit var editTextPassword: EditText
     private lateinit var checkBoxAutoLogin: CheckBox
     private lateinit var buttonLogin: Button
+    private lateinit var textGoToRegister: TextView
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         return inflater.inflate(R.layout.fragment_login, container, false)
     }
 
@@ -32,6 +34,9 @@ class LoginFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         initViews(view)
         buttonLogin.setOnClickListener { onLoginClicked() }
+        textGoToRegister.setOnClickListener {
+            findNavController().navigate(R.id.action_loginFragment_to_registerFragment)
+        }
     }
 
     private fun initViews(view: View) {
@@ -39,34 +44,43 @@ class LoginFragment : Fragment() {
         editTextPassword = view.findViewById(R.id.editTextPassword)
         checkBoxAutoLogin = view.findViewById(R.id.checkBoxAutoLogin)
         buttonLogin = view.findViewById(R.id.buttonLogin)
+        textGoToRegister = view.findViewById(R.id.textGoToRegister)
     }
 
     private fun onLoginClicked() {
-        val enteredLogin = editTextLogin.text.toString().trim()
-        val enteredPassword = editTextPassword.text.toString()
+        val email = editTextLogin.text.toString().trim()
+        val password = editTextPassword.text.toString()
 
-        val savedLogin = AuthRepository.getLogin(requireContext())
-        val savedPassword = AuthRepository.getPassword(requireContext())
-
-        val dataPrefs = requireActivity().getSharedPreferences("data", Context.MODE_PRIVATE)
-        val dataLogin = dataPrefs.getString("login", "") ?: ""
-        val dataPassword = dataPrefs.getString("password", "") ?: ""
-
-        val isMatchesAuth = enteredLogin.isNotEmpty() && enteredLogin == savedLogin && enteredPassword == savedPassword
-        val isMatchesData = enteredLogin.isNotEmpty() && enteredLogin == dataLogin && enteredPassword == dataPassword
-
-        if (isMatchesAuth || isMatchesData) {
-            val autoLoginChecked = checkBoxAutoLogin.isChecked
-            AuthRepository.setAutoLogin(requireContext(), autoLoginChecked)
-            dataPrefs.edit().putBoolean("autoLogin", autoLoginChecked).apply()
-
-            val navOptions = NavOptions.Builder()
-                .setPopUpTo(R.id.loginFragment, true)
-                .build()
-
-            findNavController().navigate(R.id.oneFragment, null, navOptions)
-        } else {
-            Toast.makeText(requireContext(), "Неверный логин или пароль", Toast.LENGTH_SHORT).show()
+        if (email.isEmpty() || password.isEmpty()) {
+            Toast.makeText(requireContext(), "Введите email и пароль", Toast.LENGTH_SHORT).show()
+            return
         }
+
+        buttonLogin.isEnabled = false
+        val auth = FirebaseAuth.getInstance()
+        auth.signInWithEmailAndPassword(email, password)
+            .addOnCompleteListener { task ->
+                if (!isAdded) return@addOnCompleteListener
+                buttonLogin.isEnabled = true
+                if (task.isSuccessful) {
+                    AuthRepository.markAuthorized(
+                        requireContext(),
+                        autoLogin = checkBoxAutoLogin.isChecked
+                    )
+                    val navOptions = NavOptions.Builder()
+                        .setPopUpTo(R.id.loginFragment, true)
+                        .build()
+                    findNavController().navigate(R.id.oneFragment, null, navOptions)
+                }
+            }
+            .addOnFailureListener { exception ->
+                if (!isAdded) return@addOnFailureListener
+                buttonLogin.isEnabled = true
+                Toast.makeText(
+                    requireContext(),
+                    exception.localizedMessage ?: "Ошибка входа",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
     }
 }
